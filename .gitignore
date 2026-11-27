@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+*.swp
+
+# Upstream read-only baseline repos (cloned separately)
+repos/
+references
+
+# Runtime database, logs, and temp files
+server-env/data/
+server-env/logs/
+server-env/scripts/__pycache__/
+server-env/bin/*.bak
+server-env/bin/*.patched
+
+# VM / large local archives
+*.ova
+*.vmdk
+*.tar.gz
+*.zip

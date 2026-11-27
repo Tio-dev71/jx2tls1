@@ -1,0 +1,38 @@
+services:
+  jx2-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: jx2-evolution-server
+    restart: unless-stopped
+    volumes:
+      # Mount read-only baselines
+      - ../repos/Jx2Server/GameWay:/server/gw:ro
+      - ../repos/Jx2Server/GameServer:/server/gs:ro
+      - ./bin:/server/bin:ro
+      # Mount writable server-env directories
+      - ./data/mysql:/var/lib/mysql
+      - ./logs:/server/logs
+      - ./config:/server/config:ro
+      - ./scripts:/server/scripts:ro
+      - ./db:/server/db:ro
+    stdin_open: true
+    tty: true
+    command: ["/bin/bash", "/server/scripts/start-server.sh"]
+    ports:
+      - "127.0.0.1:3306:3306"
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5001:5001"
+      - "127.0.0.1:5632:5632"
+      - "127.0.0.1:5003:5003"
+      - "127.0.0.1:6660:6660"
+      - "127.0.0.1:6661:6661"
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+    networks:
+      - jx2-network
+
+networks:
+  jx2-network:
+    driver: bridge
